@@ -1,0 +1,115 @@
+{
+  "flow": {
+    "sourceRows": 99187,
+    "invalidRows": 554,
+    "duplicateRows": 1670,
+    "retainedRows": 96963,
+    "archiveSha256": "1f1b849d2bf44d084cbc1306477cfec878d7b713dc38db93dcffbea86f9371f5",
+    "originalByMake": {
+      "Audi": 10668,
+      "BMW": 10781,
+      "Ford": 17965,
+      "Hyundai": 4860,
+      "Mercedes-Benz": 13119,
+      "\u0160koda": 6267,
+      "Toyota": 6738,
+      "Vauxhall": 13632,
+      "Volkswagen": 15157
+    }
+  },
+  "splits": {
+    "train": 58252,
+    "validation": 13094,
+    "calibration": 8777,
+    "test": 16840
+  },
+  "groups": {
+    "train": 3652,
+    "validation": 913,
+    "calibration": 609,
+    "test": 914
+  },
+  "selected": "Gradient boosting",
+  "validation": {
+    "Model median": {
+      "mae": 4426.1223,
+      "rmse": 6780.6888,
+      "r2": 0.5819,
+      "medianError": 2795.0
+    },
+    "Linear regression": {
+      "mae": 2528.6006,
+      "rmse": 3913.9915,
+      "r2": 0.8607,
+      "medianError": 1750.6636
+    },
+    "Ridge": {
+      "mae": 2531.4715,
+      "rmse": 3852.4342,
+      "r2": 0.865,
+      "medianError": 1769.1405
+    },
+    "Lasso": {
+      "mae": 2771.7421,
+      "rmse": 4106.3094,
+      "r2": 0.8467,
+      "medianError": 1998.4991
+    },
+    "Gradient boosting": {
+      "mae": 1619.5883,
+      "rmse": 2739.6838,
+      "r2": 0.9317,
+      "medianError": 980.5695
+    }
+  },
+  "test": {
+    "mae": 1413.5184,
+    "rmse": 2634.4698,
+    "r2": 0.9308,
+    "medianError": 890.7637,
+    "coverage": 0.8477,
+    "within2000": 0.792
+  },
+  "baselineTest": {
+    "mae": 4250.1647,
+    "rmse": 6841.6413,
+    "r2": 0.5334,
+    "medianError": 2749.5
+  },
+  "maeImprovement": 0.6674,
+  "interval": {
+    "target": 0.8,
+    "halfWidth": 2379.9555
+  },
+  "byPrice": [
+    {
+      "label": "Under \u00a310,000",
+      "rows": 5001,
+      "coverage": 0.9782,
+      "mae": 736.8908,
+      "rmse": 977.9865,
+      "r2": 0.6586,
+      "medianError": 574.4332
+    },
+    {
+      "label": "\u00a310,000\u2013\u00a320,000",
+      "rows": 7656,
+      "coverage": 0.8939,
+      "mae": 1127.9862,
+      "rmse": 1493.1423,
+      "r2": 0.7398,
+      "medianError": 876.9414
+    },
+    {
+      "label": "Over \u00a320,000",
+      "rows": 4183,
+      "coverage": 0.607,
+      "mae": 2745.0625,
+      "rmse": 4766.2242,
+      "r2": 0.8157,
+      "medianError": 1864.5299
+    }
+  ],
+  "yearMin": 2000,
+  "yearMax": 2020
+}

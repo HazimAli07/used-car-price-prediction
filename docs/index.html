@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate a historical UK used-car asking price. Explore the listing data, model errors and the effect of mileage.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Used Car Price Lab">
+<meta property="og:description" content="An interactive estimator and model review based on real historical UK listings.">
+<meta property="og:image" content="https://hazimali07.github.io/used-car-price-prediction/assets/car.jpg">
+<meta property="og:image:alt" content="Illustrative dark green hatchback in a charcoal automotive studio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14211e">
+<link rel="stylesheet" href="./assets/styles.css">
+<title>Used Car Price Lab · Historical UK Listings</title>
+</head>
+<body>
+<a class="skip" href="#estimate">Skip to the estimator</a>
+<header class="hero" id="top">
+  <nav class="shell header-inner" aria-label="Main navigation">
+    <a class="brand" href="#top">Used Car Price Lab</a>
+    <div class="nav-links"><a href="#evidence">Model evidence</a><a href="https://github.com/HazimAli07/used-car-price-prediction">GitHub ↗</a></div>
+  </nav>
+  <div class="shell introduction">
+    <div class="intro-copy">
+      <p class="eyebrow"><span></span> UK listings · 2020 snapshot</p>
+      <h1>What was it<br><em>listed for?</em></h1>
+      <p>Choose a car and see how its mileage affects a historical asking-price estimate, built from real UK listings.</p>
+      <a class="primary" href="#estimate">Open estimator <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="hero-image">
+      <img src="./assets/car.jpg" width="1200" height="675" alt="Illustrative dark green hatchback in a charcoal photography studio">
+      <figcaption>Illustrative vehicle</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <div class="snapshot">
+    <div class="shell figures" aria-label="Dataset and holdout summary">
+      <div><strong id="listing-count">—</strong><span>Listings retained</span></div>
+      <div><strong id="make-count">—</strong><span>UK-market makes</span></div>
+      <div><strong id="holdout-mae">—</strong><span>Mean absolute error on holdout</span></div>
+    </div>
+  </div>
+  <section class="shell section" id="estimate" aria-labelledby="estimate-heading">
+    <div class="section-head"><div><p class="kicker">Interactive estimator</p><h2 id="estimate-heading">Build a vehicle</h2></div><p>Start with a common configuration or choose your own. Options come from the historical training set.</p></div>
+    <div class="workbench">
+      <div class="configuration">
+        <div id="presets" class="presets" aria-label="Example vehicles"></div>
+        <form id="controls">
+          <fieldset id="fields" disabled>
+            <div class="form-grid">
+              <label>Make<select id="make" name="make"></select></label>
+              <label>Model<select id="model" name="model"></select></label>
+              <label>Model year<select id="year" name="year"></select></label>
+              <label>Gearbox<select id="transmission" name="transmission"></select></label>
+              <label>Fuel<select id="fuel" name="fuel"></select></label>
+              <label>Engine size<select id="engine" name="engine"></select></label>
+            </div>
+            <div class="mileage">
+              <div class="mileage-title"><label for="miles">Odometer</label><div><input type="number" id="miles" name="miles" step="1" inputmode="numeric" aria-describedby="limits validation"><span>mi</span></div></div>
+              <input type="range" id="mile-slider" aria-label="Adjust mileage" step="1">
+              <div class="mileage-labels" id="limits"></div>
+              <p id="validation" class="input-message" role="status"></p>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <article class="result" aria-labelledby="result-heading">
+        <p class="kicker" id="result-heading">Estimated asking price</p>
+        <p class="result-name" id="vehicle-name">Loading the model…</p>
+        <p class="value" id="price" aria-live="polite">—</p>
+        <div class="range"><span>80% target prediction range</span><strong id="price-range">—</strong></div>
+        <p class="cohort" id="cohort"></p>
+        <div class="chart">
+          <p class="chart-title">Change the mileage, hold everything else fixed</p>
+          <canvas id="curve" role="img" aria-describedby="curve-text"></canvas>
+          <p id="curve-text"></p>
+        </div>
+      </article>
+    </div>
+    <p class="source-note">This is an estimate of historical UK asking prices in pounds sterling. The dataset does not include sale outcomes, vehicle condition, or current market prices.</p>
+    <noscript><p>Enable JavaScript to use the interactive estimator. The model results and dataset details are available in the GitHub repository.</p></noscript>
+  </section>
+  <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+    <div class="shell section">
+      <div class="section-head"><div><p class="kicker">Model evidence</p><h2 id="evidence-title">How closely did it price?</h2></div><p>Entire vehicle configurations were assigned to one split. The holdout measures how the model handled configurations it had never seen during training.</p></div>
+      <div class="review-grid">
+        <article class="report-card">
+          <h3>Compare against a simple estimate</h3>
+          <p>The baseline uses the median asking price for the same model in the training data, with make and overall fallbacks.</p>
+          <div id="comparison" class="comparison"></div>
+          <p id="test-note" class="note"></p>
+        </article>
+        <article class="report-card">
+          <h3>Check the prediction range</h3>
+          <p id="interval-note">Loading holdout coverage…</p>
+          <div class="table-wrap"><table><caption>Holdout by observed asking price</caption>
+          <thead><tr><th scope="col">Price band</th><th scope="col">Listings</th><th scope="col">MAE</th><th scope="col">Range coverage</th></tr></thead>
+          <tbody id="price-bands"></tbody></table></div>
+        </article>
+      </div>
+      <p class="source-note">Review the validation results in the <a href="https://github.com/HazimAli07/used-car-price-prediction/blob/main/reports/metrics.json">full metrics and split counts</a>.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="shell footer-inner"><p>Portfolio project by Hazim Ali</p><div><a href="https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes">Original dataset ↗</a><a href="https://github.com/HazimAli07/used-car-price-prediction">Source and methods ↗</a></div></div></footer>
+<script type="module" src="./assets/app.mjs"></script>
+</body>
+</html>
